@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "my-memory": {
+      "type": "stdio",
+      "command": "bun",
+      "args": ["run", "./worker/src/mcp-server.ts"],
+      "env": {}
+    },
+    "atlassian": {
+      "type": "sse",
+      "url": "https://mcp.atlassian.com/v1/sse"
+    }
+  }
+}
