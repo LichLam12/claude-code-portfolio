@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Cheatsheet — Senior Java Backend / Banking</title>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --bg2: #ffffff;
+    --bg3: #f0f2f5;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --muted: #57606a;
+    --green: #1a7f37;
+    --blue: #0969da;
+    --orange: #bc4c00;
+    --red: #cf222e;
+    --yellow: #7d4e00;
+    --purple: #6639ba;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── LAYOUT ── */
+  .shell {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 100vh;
+  }
+  nav {
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  nav h2 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    padding: 0 16px 8px;
+  }
+  nav a {
+    display: block;
+    padding: 7px 16px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    border-left: 2px solid transparent;
+    transition: all .15s;
+  }
+  nav a:hover, nav a.active {
+    color: var(--text);
+    border-left-color: var(--blue);
+    background: var(--bg3);
+  }
+  nav .section-label {
+    padding: 14px 16px 4px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #444d56;
+  }
+  main {
+    padding: 32px 40px;
+    max-width: 960px;
+  }
+
+  /* ── SECTIONS ── */
+  section { margin-bottom: 56px; scroll-margin-top: 20px; }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  h1 span { color: var(--blue); }
+  .subtitle { color: var(--muted); font-size: 13px; margin-bottom: 32px; }
+  h2 { font-size: 16px; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  h2::before { content: ''; display: inline-block; width: 3px; height: 18px; background: var(--blue); border-radius: 2px; }
+  h3 { font-size: 13px; font-weight: 600; color: var(--blue); margin: 16px 0 8px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .card-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .badge-green { background: #dafbe1; color: var(--green); }
+  .badge-blue  { background: #ddf4ff; color: var(--blue); }
+  .badge-orange{ background: #fff1e5; color: var(--orange); }
+  .badge-red   { background: #ffebe9; color: var(--red); }
+  .badge-purple{ background: #fbefff; color: var(--purple); }
+
+  /* ── CODE ── */
+  pre {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 12px;
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    margin: 8px 0;
+    line-height: 1.7;
+  }
+  .kw  { color: #cf222e; }
+  .str { color: #0550ae; }
+  .cmt { color: #57606a; font-style: italic; }
+  .cls { color: #953800; }
+  .met { color: #6639ba; }
+  .ann { color: #0969da; }
+
+  /* ── ANSWER BLOCKS ── */
+  .qa {
+    border-left: 3px solid var(--blue);
+    padding: 12px 16px;
+    background: #f0f7ff;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 12px;
+  }
+  .qa .q {
+    font-weight: 600;
+    color: var(--yellow);
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .qa .a { color: var(--text); font-size: 13px; }
+
+  /* ── WORKFLOW STEPS ── */
+  .steps { display: flex; gap: 0; margin: 12px 0; flex-wrap: wrap; }
+  .step {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .step:first-child { border-radius: 6px 0 0 6px; }
+  .step:last-child  { border-radius: 0 6px 6px 0; border-left: none; }
+  .step:not(:first-child):not(:last-child) { border-left: none; }
+  .step-num {
+    width: 20px; height: 20px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .arrow { color: var(--muted); font-size: 18px; display: flex; align-items: center; }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; }
+  .checklist li {
+    padding: 5px 0;
+    padding-left: 24px;
+    position: relative;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .checklist li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  /* ── DEMO SCRIPT ── */
+  .demo-step {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+  .demo-num {
+    width: 28px; height: 28px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px;
+    flex-shrink: 0;
+  }
+  .demo-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+  .demo-action { color: var(--muted); font-size: 12px; }
+  .demo-say {
+    margin-top: 6px;
+    color: var(--green);
+    font-size: 12px;
+    font-style: italic;
+    border-left: 2px solid var(--green);
+    padding-left: 8px;
+  }
+
+  /* ── WARNING BOX ── */
+  .warn {
+    background: #fff8c5;
+    border: 1px solid #d4a72c;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #7d4e00;
+    margin: 8px 0;
+  }
+  .tip {
+    background: #dafbe1;
+    border: 1px solid #82cfaa;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--green);
+    margin: 8px 0;
+  }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin: 8px 0; }
+  th { background: var(--bg3); padding: 8px 12px; text-align: left; color: var(--muted); font-weight: 600; }
+  td { padding: 7px 12px; border-top: 1px solid var(--border); }
+  tr:hover td { background: rgba(255,255,255,.03); }
+
+  /* ── HR ── */
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  @media (max-width: 768px) {
+    .shell { grid-template-columns: 1fr; }
+    nav { display: none; }
+    main { padding: 20px; }
+    .card-grid, .card-grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ── SIDEBAR ── -->
+<nav>
+  <h2>Cheatsheet</h2>
+  <span class="section-label">Chuẩn bị</span>
+  <a href="#overview">Overview & Pitch</a>
+  <a href="#workflow">Workflow với Claude</a>
+  <span class="section-label">Technical</span>
+  <a href="#money">Money Handling</a>
+  <a href="#idempotency">Idempotency</a>
+  <a href="#double-entry">Double-Entry</a>
+  <a href="#saga">Saga Pattern</a>
+  <a href="#compliance">Compliance</a>
+  <span class="section-label">Live Demo</span>
+  <a href="#demo-script">Script Demo</a>
+  <a href="#show-code">Show Code</a>
+  <span class="section-label">Q&amp;A</span>
+  <a href="#qa-section">Câu hỏi thường gặp</a>
+  <a href="#closing">Closing</a>
+</nav>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- HEADER -->
+  <section id="overview">
+    <h1>Senior Java Backend <span>Banking / Finance</span></h1>
+    <p class="subtitle">Cheatsheet phỏng vấn — share màn hình khi cần</p>
+
+    <div class="card">
+      <h3>🎯 Elevator Pitch (30 giây)</h3>
+      <p style="font-size:13px; line-height:1.8">
+        "Tôi có X năm kinh nghiệm Java backend, tập trung vào <strong>payment processing và financial systems</strong>.
+        Tôi hiểu rõ các thách thức đặc thù trong banking: xử lý tiền chính xác với BigDecimal,
+        đảm bảo idempotency cho retry-safe APIs, double-entry bookkeeping, và saga pattern
+        cho distributed transactions. Gần đây tôi còn tích hợp <strong>Claude Code AI</strong>
+        vào quy trình phát triển, giúp tăng tốc code generation nhưng vẫn giữ đúng domain standards."
+      </p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>💪 Strengths cần nhấn mạnh</h3>
+        <ul class="checklist">
+          <li>Financial domain knowledge sâu</li>
+          <li>Biết cách handle tiền đúng cách</li>
+          <li>Thiết kế cho correctness, không chỉ speed</li>
+          <li>Compliance awareness (PCI-DSS, AML)</li>
+          <li>AI-assisted development workflow</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🔴 Tránh nói những điều này</h3>
+        <ul style="list-style:none; padding:0">
+          <li style="padding:4px 0; font-size:13px; color:var(--red)">✗ "Tôi dùng double để lưu tiền"</li>
+          <li style="padding:4px 0; font-size:13px; color:var(--red)">✗ "AI viết code, tôi chỉ copy"</li>
+          <li style="padding:4px 0; font-size:13px; color:var(--red)">✗ "Idempotency không cần thiết"</li>
+          <li style="padding:4px 0; font-size:13px; color:var(--red)">✗ "Float là đủ chính xác rồi"</li>
+          <li style="padding:4px 0; font-size:13px; color:var(--red)">✗ "Tôi không biết PCI-DSS"</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section id="workflow">
+    <h2>Cách tôi dùng Claude Code</h2>
+
+    <div class="tip">
+      💡 Khi họ hỏi "Bạn dùng AI như thế nào?" — đây là câu trả lời chuẩn.
+    </div>
+
+    <div class="card">
+      <h3>Quy trình 5 bước của tôi</h3>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><span>Đọc ticket / yêu cầu</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="step-num">2</div><span><code>/design</code> — Claude vẽ thiết kế</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="step-num">3</div><span><code>/implement</code> — generate code</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="step-num">4</div><span><code>/review</code> — AI tự review</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="step-num">5</div><span><code>/smart-commit</code> — commit</span></div>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Domain Rules tôi đã build</h3>
+        <ul class="checklist">
+          <li><code>fintech-core/rules/money-handling.md</code></li>
+          <li><code>fintech-core/rules/transaction-safety.md</code></li>
+          <li><code>fintech-core/rules/compliance-security.md</code></li>
+          <li><code>fintech-core/rules/event-sourcing.md</code></li>
+          <li><code>domain-packs/banking/payment-processing.md</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Khi Claude generate code, nó luôn...</h3>
+        <ul class="checklist">
+          <li>Dùng BigDecimal thay float/double</li>
+          <li>Thêm idempotency key handling</li>
+          <li>Tạo double-entry ledger entries</li>
+          <li>Log audit trail đầy đủ</li>
+          <li>Handle timeout vs failure khác nhau</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Câu nói key khi giải thích cho interviewer</h3>
+      <p style="font-size:13px; color:var(--green); line-height:1.9">
+        "Tôi không để AI tự quyết định business logic. Tôi encode các rules của domain banking vào
+        CLAUDE.md và rules files — ví dụ 'không bao giờ dùng float cho tiền', 'mọi payment API
+        phải idempotent'. Claude sau đó generate code tuân thủ đúng các rules này.
+        Tôi review output và chịu trách nhiệm về correctness — AI là tool, không phải người ra quyết định."
+      </p>
+    </div>
+  </section>
+
+  <!-- MONEY HANDLING -->
+  <section id="money">
+    <h2>Money Handling — CRITICAL</h2>
+
+    <div class="qa">
+      <div class="q">Q: Tại sao không dùng float/double cho tiền?</div>
+      <div class="a">
+        Float/double dùng IEEE 754 binary — không thể biểu diễn chính xác số thập phân.
+        <code>0.1 + 0.2 = 0.30000000000000004</code>. Sai 1 cent × 1 triệu giao dịch = $10,000 lỗ.
+        <br><br>
+        <strong>Giải pháp:</strong> BigDecimal (khởi tạo bằng String), hoặc Long (minor units như cents).
+        DB dùng DECIMAL(19,4). API trả về string hoặc integer cents.
+      </div>
+    </div>
+
+<pre><span class="cmt">// ❌ NEVER</span>
+<span class="kw">double</span> price = <span class="str">19.99</span>;
+<span class="kw">double</span> total = price * <span class="str">3</span>; <span class="cmt">// = 59.96999999999999 ← SAI!</span>
+
+<span class="cmt">// ✅ ALWAYS</span>
+<span class="cls">BigDecimal</span> price = <span class="kw">new</span> <span class="cls">BigDecimal</span>(<span class="str">"19.99"</span>); <span class="cmt">// String constructor!</span>
+<span class="cls">BigDecimal</span> total = price.<span class="met">multiply</span>(<span class="cls">BigDecimal</span>.<span class="met">valueOf</span>(<span class="str">3</span>)); <span class="cmt">// = 59.97 ✓</span>
+
+<span class="cmt">// DB schema</span>
+amount <span class="cls">DECIMAL</span>(<span class="str">19</span>, <span class="str">4</span>) <span class="kw">NOT NULL</span>  <span class="cmt">-- KHÔNG BAO GIỜ FLOAT</span>
+
+<span class="cmt">// API response</span>
+{ <span class="str">"amount"</span>: <span class="str">"19.99"</span>, <span class="str">"currency"</span>: <span class="str">"USD"</span> } <span class="cmt">// string, kèm currency</span></pre>
+  </section>
+
+  <!-- IDEMPOTENCY -->
+  <section id="idempotency">
+    <h2>Idempotency — Payment Safety</h2>
+
+    <div class="qa">
+      <div class="q">Q: Idempotency là gì? Implement như thế nào?</div>
+      <div class="a">
+        Gọi API nhiều lần với cùng input → cho cùng kết quả. Cực kỳ quan trọng vì:
+        network timeout → client retry → server nhận 2 lần → <strong>KHÔNG ĐƯỢC charge 2 lần</strong>.
+        <br><br>
+        Implement: Client gửi <code>Idempotency-Key</code> header. Server lưu result vào DB với key đó.
+        Lần sau cùng key → trả cached result. TTL 24-72h.
+      </div>
+    </div>
+
+<pre><span class="ann">@PostMapping</span>(<span class="str">"/payments"</span>)
+<span class="kw">public</span> <span class="cls">PaymentResult</span> <span class="met">createPayment</span>(
+    <span class="ann">@RequestHeader</span>(<span class="str">"Idempotency-Key"</span>) <span class="cls">String</span> idempotencyKey,
+    <span class="ann">@RequestBody</span> <span class="cls">PaymentRequest</span> request
+) {
+    <span class="cmt">// Check if already processed</span>
+    <span class="cls">Optional</span>&lt;<span class="cls">IdempotencyRecord</span>&gt; existing =
+        idempotencyRepo.<span class="met">findByKey</span>(idempotencyKey);
+
+    <span class="kw">if</span> (existing.<span class="met">isPresent</span>()) {
+        <span class="kw">return</span> existing.<span class="met">get</span>().<span class="met">getCachedResult</span>(); <span class="cmt">// safe retry</span>
+    }
+
+    <span class="cls">PaymentResult</span> result = paymentService.<span class="met">process</span>(request);
+    idempotencyRepo.<span class="met">save</span>(<span class="kw">new</span> <span class="cls">IdempotencyRecord</span>(idempotencyKey, result));
+    <span class="kw">return</span> result;
+}</pre>
+
+    <div class="tip">💡 Tip khi show code: "File này tôi generate với <code>/implement</code> trong Claude Code, với rule idempotency được enforce tự động từ fintech-core rules."</div>
+  </section>
+
+  <!-- DOUBLE ENTRY -->
+  <section id="double-entry">
+    <h2>Double-Entry Bookkeeping</h2>
+
+    <div class="qa">
+      <div class="q">Q: Double-entry bookkeeping là gì? Tại sao banking cần?</div>
+      <div class="a">
+        Mỗi giao dịch = ít nhất 1 DEBIT + 1 CREDIT. Tổng luôn = ZERO.
+        Giúp detect lỗi ngay, có audit trail đầy đủ, và là yêu cầu của regulatory compliance.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Ví dụ: Transfer $100 từ A sang B</h3>
+      <table>
+        <tr><th>Account</th><th>Entry</th><th>Amount</th><th>Net</th></tr>
+        <tr><td>Account A</td><td><span class="badge badge-red">DEBIT</span></td><td>$100</td><td>-$100 (tiền ra)</td></tr>
+        <tr><td>Account B</td><td><span class="badge badge-green">CREDIT</span></td><td>$100</td><td>+$100 (tiền vào)</td></tr>
+        <tr><td colspan="3"><strong>Kiểm tra:</strong> DEBIT + CREDIT</td><td><strong style="color:var(--green)">= ZERO ✓</strong></td></tr>
+      </table>
+    </div>
+
+<pre><span class="cmt">// Balance = replay events từ ledger (Event Sourcing)</span>
+<span class="kw">public</span> <span class="cls">Money</span> <span class="met">getBalance</span>(<span class="cls">UUID</span> accountId) {
+    <span class="kw">return</span> entryRepository.<span class="met">findByAccountId</span>(accountId)
+        .<span class="met">stream</span>()
+        .<span class="met">map</span>(e -> e.<span class="met">getType</span>() == <span class="cls">CREDIT</span>
+            ? e.<span class="met">getAmount</span>()
+            : e.<span class="met">getAmount</span>().<span class="met">negate</span>())
+        .<span class="met">reduce</span>(<span class="cls">Money</span>.<span class="met">zero</span>(), <span class="cls">Money</span>::<span class="met">add</span>);
+}</pre>
+  </section>
+
+  <!-- SAGA -->
+  <section id="saga">
+    <h2>Saga Pattern — Distributed Transactions</h2>
+
+    <div class="qa">
+      <div class="q">Q: Distributed transaction trong microservices — dùng gì?</div>
+      <div class="a">
+        <strong>2PC (Two-Phase Commit)</strong>: Blocking, single point of failure, không work cross-service.<br>
+        <strong>Saga</strong>: Mỗi step có compensating action. Fail → chạy compensation ngược lại.
+        Banking chọn <strong>Orchestration Saga</strong> — explicit control, dễ audit, dễ debug.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Payment Saga Flow</h3>
+      <div class="steps" style="flex-direction:column; gap:4px">
+        <div style="display:flex; align-items:center; gap:8px; font-size:12px">
+          <span class="badge badge-blue">Step 1</span> Reserve funds → compensation: release reservation
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; font-size:12px">
+          <span class="badge badge-blue">Step 2</span> Charge gateway → compensation: refund gateway
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; font-size:12px">
+          <span class="badge badge-blue">Step 3</span> Settle ledger → compensation: reverse ledger entry
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; font-size:12px">
+          <span class="badge badge-green">Step 4</span> Notify user (non-critical, no compensation needed)
+        </div>
+      </div>
+    </div>
+
+    <div class="warn">⚠️ Compensation PHẢI idempotent — có thể chạy nhiều lần. Nếu compensation fail → alert ops team, manual intervention + reconciliation sẽ catch.</div>
+  </section>
+
+  <!-- COMPLIANCE -->
+  <section id="compliance">
+    <h2>Compliance & Security</h2>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>PCI-DSS (Card Data)</h3>
+        <ul class="checklist">
+          <li>Không log card numbers bao giờ</li>
+          <li>Mask PAN: hiện 6 đầu, 4 cuối</li>
+          <li>Encrypt at rest và in transit</li>
+          <li>Dùng tokenization (Stripe token)</li>
+          <li>Audit log mọi card data access</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>AML / Fraud Detection</h3>
+        <ul class="checklist">
+          <li>Monitor unusual transaction patterns</li>
+          <li>KYC — verify customer identity</li>
+          <li>Velocity checks (too many txns)</li>
+          <li>Sanction list screening</li>
+          <li>SAR — Suspicious Activity Report</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Audit Trail — Bắt buộc trong banking</h3>
+<pre><span class="cmt">// Mọi action phải có audit log</span>
+auditLogger.<span class="met">log</span>(<span class="cls">AuditEvent</span>.<span class="met">builder</span>()
+    .<span class="met">action</span>(<span class="str">"PAYMENT_INITIATED"</span>)
+    .<span class="met">userId</span>(currentUser.<span class="met">getId</span>())
+    .<span class="met">resourceId</span>(payment.<span class="met">getId</span>())
+    .<span class="met">ipAddress</span>(request.<span class="met">getRemoteAddr</span>())
+    .<span class="met">timestamp</span>(<span class="cls">Instant</span>.<span class="met">now</span>())
+    .<span class="met">details</span>(payment.<span class="met">toAuditSnapshot</span>())
+    .<span class="met">build</span>());
+<span class="cmt">// Audit logs: IMMUTABLE, cannot be deleted, retained 7 years</span></pre>
+    </div>
+  </section>
+
+  <!-- DEMO SCRIPT -->
+  <section id="demo-script">
+    <h2>Script Demo — Share màn hình</h2>
+
+    <div class="tip">💡 Mở terminal Claude Code + IDE cạnh nhau. Khi interviewer hỏi, làm live demo này.</div>
+
+    <div class="demo-step">
+      <div class="demo-num">1</div>
+      <div>
+        <div class="demo-title">Mở project portfolio trên GitHub</div>
+        <div class="demo-action">→ github.com/LichLam12/claude-code-portfolio</div>
+        <div class="demo-say">"Đây là portfolio tôi build để show cách integrate Claude Code vào banking workflow."</div>
+      </div>
+    </div>
+
+    <div class="demo-step">
+      <div class="demo-num">2</div>
+      <div>
+        <div class="demo-title">Mở terminal, gõ <code>claude</code></div>
+        <div class="demo-action">→ Vào Claude Code CLI</div>
+        <div class="demo-say">"Tôi dùng Claude Code CLI hàng ngày. Nó đọc CLAUDE.md của project — trong đó tôi đã encode các banking rules như BigDecimal, idempotency..."</div>
+      </div>
+    </div>
+
+    <div class="demo-step">
+      <div class="demo-num">3</div>
+      <div>
+        <div class="demo-title">Gõ: <code>/implement Create an idempotent refund API endpoint</code></div>
+        <div class="demo-action">→ Claude generate code với đúng banking patterns</div>
+        <div class="demo-say">"Xem Claude tự động dùng BigDecimal, tự thêm idempotency key, tự tạo audit log — vì tôi đã dạy nó các rules này."</div>
+      </div>
+    </div>
+
+    <div class="demo-step">
+      <div class="demo-num">4</div>
+      <div>
+        <div class="demo-title">Mở file <code>demo/java-banking/payment/IdempotentPaymentService.java</code></div>
+        <div class="demo-action">→ Show code đã được generate</div>
+        <div class="demo-say">"File này tôi đã tạo với Claude — bạn có thể thấy idempotency check ở đây, double-entry ledger ở đây, audit log ở đây. Tôi review và chịu trách nhiệm về correctness."</div>
+      </div>
+    </div>
+
+    <div class="demo-step">
+      <div class="demo-num">5</div>
+      <div>
+        <div class="demo-title">Gõ: <code>/review IdempotentPaymentService.java</code></div>
+        <div class="demo-action">→ Claude review code, check banking-specific issues</div>
+        <div class="demo-say">"Claude còn review code tôi, check các lỗi banking như thiếu idempotency, dùng float, thiếu audit trail..."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOW CODE -->
+  <section id="show-code">
+    <h2>Show Code — Điểm nổi bật</h2>
+
+    <div class="card">
+      <h3>IdempotentPaymentService.java — nói gì khi show</h3>
+      <table>
+        <tr><th>Phần code</th><th>Nói gì với interviewer</th></tr>
+        <tr>
+          <td><code>idempotencyKeyRepository.findByKey()</code></td>
+          <td>"Check duplicate trước khi process — safe retry"</td>
+        </tr>
+        <tr>
+          <td><code>idempotencyKeyRepository.lockKey()</code></td>
+          <td>"Prevent race condition — 2 requests cùng key cùng lúc"</td>
+        </tr>
+        <tr>
+          <td><code>ledger.recordTransfer()</code></td>
+          <td>"Double-entry — mọi payment đều có đối ứng trong ledger"</td>
+        </tr>
+        <tr>
+          <td><code>catch (GatewayTimeoutException)</code></td>
+          <td>"Phân biệt timeout vs failure — không cache timeout để cho phép retry"</td>
+        </tr>
+        <tr>
+          <td><code>auditLogger.log()</code></td>
+          <td>"Mọi state change đều có audit trail — compliance requirement"</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>PaymentSagaOrchestrator.java — nói gì khi show</h3>
+      <table>
+        <tr><th>Phần code</th><th>Nói gì với interviewer</th></tr>
+        <tr>
+          <td><code>sagaStateRepository.save(state)</code></td>
+          <td>"Persist saga state — nếu crash có thể resume"</td>
+        </tr>
+        <tr>
+          <td><code>compensateReleaseReservation()</code></td>
+          <td>"Compensation pattern — rollback distributed transaction"</td>
+        </tr>
+        <tr>
+          <td><code>log.error("MANUAL_INTERVENTION_REQUIRED")</code></td>
+          <td>"Compensation có thể fail — log rõ để ops team xử lý + reconciliation sẽ catch"</td>
+        </tr>
+        <tr>
+          <td><code>sagaId.toString() // as idempotency key</code></td>
+          <td>"Dùng sagaId làm idempotency key cho gateway — idempotent across retries"</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Q&A -->
+  <section id="qa-section">
+    <h2>Câu hỏi thường gặp & Trả lời nhanh</h2>
+
+    <div class="qa">
+      <div class="q">Q: Event sourcing vs CRUD cho financial data?</div>
+      <div class="a">
+        CRUD: Update balance = $800 — không biết tại sao.<br>
+        Event Sourcing: Log mọi event (deposit, withdraw, fee) — balance = replay events.<br>
+        <strong>Finance chọn Event Sourcing vì:</strong> audit trail là bắt buộc, có thể rebuild state để investigate discrepancies, immutable nên không ai sửa được.
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q">Q: Reconciliation là gì? Xử lý discrepancy thế nào?</div>
+      <div class="a">
+        Three-way recon: Our DB ↔ Payment Gateway ↔ Bank Statement.<br>
+        Match records bằng external reference ID. Phân loại:<br>
+        • <em>Missing in gateway</em> → có trong DB không có gateway → investigate<br>
+        • <em>Amount mismatch</em> → FX rate? fee? partial refund?<br>
+        • <em>Status mismatch</em> → timing? missed webhook?<br>
+        SLA: > $100 resolve trong 24h. All discrepancies trong 5 business days.
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q">Q: Optimistic vs Pessimistic locking cho balance update?</div>
+      <div class="a">
+        <strong>Pessimistic</strong>: Lock row khi đọc. Đơn giản nhưng block concurrent requests — không scale.<br>
+        <strong>Optimistic</strong>: Thêm <code>@Version</code>. Update thất bại nếu row đã thay đổi → retry.<br>
+        Banking dùng optimistic + retry + idempotency. High-contention accounts → queue-based serialization.
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q">Q: Tại sao không dùng ChatGPT mà dùng Claude Code?</div>
+      <div class="a">
+        Claude Code là CLI agent — nó đọc code trong repo, chạy terminal, edit file trực tiếp.
+        Không copy-paste như ChatGPT. Quan trọng hơn: tôi encode banking rules vào project
+        (<code>CLAUDE.md</code>, rules files) — mỗi lần generate code, nó tự enforce đúng patterns.
+        ChatGPT không có context đó.
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="q">Q: Bạn review code AI như thế nào? Tin tưởng mù không?</div>
+      <div class="a">
+        Không bao giờ tin mù. Tôi dùng AI để generate skeleton + boilerplate nhanh,
+        nhưng review kỹ về: (1) business logic correctness, (2) edge cases, (3) security,
+        (4) domain-specific patterns như idempotency, BigDecimal. Tôi chịu trách nhiệm về code,
+        không phải AI. AI là pair programmer, không phải người ra quyết định.
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section id="closing">
+    <h2>Câu hỏi ngược lại cho Interviewer</h2>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Hỏi về technical</h3>
+        <ul class="checklist">
+          <li>Tech stack hiện tại: Java version? Spring Boot?</li>
+          <li>Cách team xử lý payment failures?</li>
+          <li>Có event sourcing / saga pattern không?</li>
+          <li>CI/CD pipeline như thế nào?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Hỏi về team & process</h3>
+        <ul class="checklist">
+          <li>Team có dùng AI tools không?</li>
+          <li>Code review process ra sao?</li>
+          <li>On-call rotation như thế nào?</li>
+          <li>Biggest technical challenge hiện tại?</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="border-color: var(--green)">
+      <h3 style="color:var(--green)">🎯 Câu kết phỏng vấn</h3>
+      <p style="font-size:13px; line-height:1.9; color:var(--green)">
+        "Tôi rất hứng thú với vị trí này vì [nói lý do cụ thể về công ty/sản phẩm].
+        Tôi tin rằng kinh nghiệm của tôi về financial systems — đặc biệt là payment processing,
+        double-entry accounting và compliance — sẽ đóng góp trực tiếp vào [mục tiêu của team].
+        Và với AI-assisted workflow tôi đang áp dụng, tôi có thể deliver nhanh hơn
+        trong khi vẫn giữ đúng domain standards."
+      </p>
+    </div>
+
+    <hr>
+    <p style="font-size:11px; color:var(--muted); text-align:center; padding-top:8px">
+      Portfolio: github.com/LichLam12/claude-code-portfolio &nbsp;|&nbsp;
+      Built with Claude Code CLI &nbsp;|&nbsp; Senior Java Backend / Banking Finance
+    </p>
+  </section>
+
+</main>
+</div>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

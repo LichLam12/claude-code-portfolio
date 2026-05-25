@@ -104,7 +104,7 @@
 
 ## Chia theo Domain
 
-### Backend Java/Spring Boot
+### Backend Java/Spring Boot (Banking / Finance)
 
 ```
 agents/
@@ -123,12 +123,26 @@ rules/
 ├── error-handling.md           ← Exception hierarchy, @ControllerAdvice
 └── database-migrations.md     ← Flyway, safe DDL, indexing
 
+domain-packs/fintech-core/rules/
+├── money-handling.md          ← BigDecimal, rounding, currency
+├── transaction-safety.md      ← Idempotency, double-entry, saga
+├── compliance-security.md     ← PCI-DSS, AML, audit trail
+└── event-sourcing.md          ← Event log, reconciliation
+
 skills/
-├── smart-commit/              ← Conventional commits
-└── smart-mr/                  ← Standardized MRs
+├── read-jira-ticket/          ← Parse ticket → breakdown + estimate
+├── read-figma/                ← Design → API requirements
+├── code-review/               ← Banking-specific review checklist
+├── daily-standup/             ← Auto-gen standup từ git activity
+├── bug-investigation/         ← Root cause analysis có cấu trúc
+├── hotfix/                    ← Emergency P1 workflow
+├── api-contract/              ← Generate OpenAPI spec
+├── test-generation/           ← Unit + integration tests
+├── smart-commit/              ← Conventional commits với JIRA key
+└── smart-mr/                  ← Standardized MR descriptions
 ```
 
-**Điểm nhấn**: 5-phase implementation, Spring Boot patterns, transaction management
+**Điểm nhấn**: Full dev lifecycle — từ đọc ticket → code → test → review → deploy → incident response
 
 ---
 
